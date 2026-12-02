@@ -3,7 +3,7 @@ schema: 1
 # Stable source paths are kept for existing Raw subscriptions.
 aggregate:
   path: modules/All-HTTPS-AdBlock.stoverride
-  version: 1.0.14
+  version: 1.0.15
   includes:
     - modules/Domestic-AdBlock.stoverride
     - modules/Bilibili-AppRewrite.stoverride

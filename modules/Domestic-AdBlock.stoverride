@@ -1,23 +1,14 @@
 # ProjectClash iOS domestic app ad blocking module
 # Scope: advertising endpoints only; no VIP unlocks, no remote scripts.
+# Note: remote ads.mrs is managed by ClashRules.yaml (cm-ads -> 🛡 广告拦截) to avoid double-loading in iOS 50MB NE memory limit.
 name: iOS 国内 App 去广告
-desc: 常用国内 App 广告域名拦截；各 App HTTPS 响应处理由对应 App Rewrite 模块负责
+desc: 常用国内 App 精确广告域名拦截；远程广告库交由主规则 cm-ads 统一管理
 author: Anc9
 category: AdBlock
-version: 1.6.0
-date: '2026-11-15'
-
-rule-providers:
-  domestic-ads:
-    type: http
-    behavior: domain
-    format: mrs
-    path: ./ruleset/domestic-ads.mrs
-    url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/ads.mrs
-    interval: 86400
+version: 1.7.0
+date: '2026-12-02'
 
 rules:
-- RULE-SET,domestic-ads,REJECT
 - DOMAIN,ipm.atm.youku.com,REJECT
 - DOMAIN,splashqqlive.gtimg.com,REJECT
 - DOMAIN,poplayer.template.alibaba.com,REJECT
@@ -38,12 +29,8 @@ rules:
 - DOMAIN,bdsp.x.jd.com,REJECT
 - DOMAIN,optimus-ads.amap.com,REJECT
 - DOMAIN,amap-aos-info-nogw.amap.com,REJECT
-- DOMAIN,wmapi.meituan.com,REJECT
-- DOMAIN,m.client.10010.com,REJECT
-- DOMAIN,api.ys7.com,REJECT
 - DOMAIN,api-access.pangolin-sdk-toutiao.com,REJECT
 - DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT
 - DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT
 - DOMAIN,data.bilibili.com,REJECT
 - DOMAIN,log.bilibili.com,REJECT
-

@@ -1,23 +1,14 @@
 # ProjectClash iOS all-in-one adblock and app rewrite module
 # Scope: combined personal module; use individual AppRewrite modules for isolated testing.
+# Note: remote ads.mrs removed to prevent double-loading with ClashRules.yaml (cm-ads) inside iOS 50MB NE memory limit.
 name: iOS 去广告与 App Rewrite 全量模块
-desc: 合并域名广告拦截、开屏域名和各 App 响应改写；与独立模块二选一
+desc: 合并精确广告域名与各 App 响应改写（远程广告库交由主规则 cm-ads 管理）；与独立模块二选一
 author: Anc9
 category: AdBlock
-version: 1.0.14
-date: '2026-11-19'
-
-rule-providers:
-  domestic-ads:
-    type: http
-    behavior: domain
-    format: mrs
-    path: ./ruleset/domestic-ads.mrs
-    url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/ads.mrs
-    interval: 86400
+version: 1.0.15
+date: '2026-12-02'
 
 rules:
-- RULE-SET,domestic-ads,REJECT
 - DOMAIN,ipm.atm.youku.com,REJECT
 - DOMAIN,splashqqlive.gtimg.com,REJECT
 - DOMAIN,poplayer.template.alibaba.com,REJECT
@@ -39,9 +30,6 @@ rules:
 - DOMAIN,bdsp.x.jd.com,REJECT
 - DOMAIN,optimus-ads.amap.com,REJECT
 - DOMAIN,amap-aos-info-nogw.amap.com,REJECT
-- DOMAIN,wmapi.meituan.com,REJECT
-- DOMAIN,m.client.10010.com,REJECT
-- DOMAIN,api.ys7.com,REJECT
 - DOMAIN,api-access.pangolin-sdk-toutiao.com,REJECT
 - DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT
 - DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT
@@ -71,8 +59,6 @@ rules:
 - DOMAIN,referee.xiaohongshu.com,REJECT
 - DOMAIN,adpinpai.video.weibocdn.com,REJECT
 
-
-
 http:
   mitm:
   - app.bilibili.com
@@ -101,7 +87,6 @@ http:
   - edith.xiaohongshu.com
   - rec.xiaohongshu.com
   - www.xiaohongshu.com
-  - referee.xiaohongshu.com
   - app-api.smzdm.com
   - homepage-api.smzdm.com
   rewrite:
@@ -124,7 +109,6 @@ http:
     - ^https?://api\.zhihu\.com/commercial_api/(?:launch_v2|real_time_launch_v2)(?:\?.*)?$ - reject-dict
     - ^https?://api\.zhihu\.com/(?:launch|real_time)(?:\?.*)?$ - reject-dict
     - ^https?://www\.xiaohongshu\.com/api/sns/v\d+/(?:tag/ads_engage|ads/(?:apple/record|resource))(?:\?.*)?$ - reject-dict
-    - ^https?://referee\.xiaohongshu\.com/v\d+/stateReport(?:\?.*)?$ - reject-dict
     - ^https?://bootrealtime\.uve\.weibo\.com/v\d+/ad/realtime(?:\?.*)?$ - reject-dict
     - ^https?://bootpreload\.uve\.weibo\.com/v\d+/ad/preload(?:\?.*)?$ - reject-dict
     - ^https?://(?:sdk|wb)app\.uve\.weibo\.com/(?:interface/sdk/sdkad\.php|wbapplua/wbpullad\.lua)(?:\?.*)?$ - reject-dict

@@ -7,6 +7,15 @@
 
 # 变更记录
 
+## v2.3.1 & HTTPS module 1.0.15 — 2026-12-02
+
+- 内置 `dns`（含 `fake-ip-filter`）与 `sniffer`（跳过 `push.apple.com`），并将 `push.apple.com`、`push-apple.com.akadns.net`、`captive.apple.com`、国区 iCloud 及 `17.0.0.0/8` 固定直连，修复 iOS 锁屏/切网后 APNs 及 Telegram/YouTube 推送断连问题。
+- 显式放行 Google/YouTube 推送注册域名（`fcm.googleapis.com`、`mtalk.google.com`、`firebaseinstallations.googleapis.com`、`notifications-pa.googleapis.com`），并将 `cm-ads` 提前至业务规则前。
+- 移除上游 404 的 `cm-mediaip` 及与 `cm-media` 100% 重叠的 `cm-netflix`/`cm-disney`/`cm-youtube`，同时移除去广告模块中重复加载的 `domestic-ads`，降低 iOS Network Extension 内存占用并恢复 `🛡 广告拦截` 开关。
+- 修复 `msmp.abchina.com.cn,REJECT` 被 `abchina.com.cn,DIRECT` 遮蔽的死规则；将 OpenAI/ChatGPT UDP 拦截精确限定到 443 端口（QUIC）。
+- 优化策略组与倍率：`🤖 AI 自动` 改为 1x 日本优先、补回美国并改为 `expected-status: 204` + `lazy: true`；`✈️ Telegram` 补齐新加坡（DC5）与完整域名；`🎬 流媒体` 补齐台湾；地区正则支持 3 字母国家代码与常见公告节点过滤。
+- 去广告模块移除高误杀核心业务域名（`m.client.10010.com`、`api.ys7.com`、`wmapi.meituan.com`）与小红书冗余的 `referee.xiaohongshu.com` MITM/重写。
+
 ## HTTPS module 1.0.14 — 2026-11-19
 
 - 淘宝智能柜相关日志确认 `mamasearchad.cloudvideocdn.taobao.com` 曾被直接放行，淘宝独立模块和聚合模块新增精确 `REJECT`。
