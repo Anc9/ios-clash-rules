@@ -7,6 +7,11 @@
 
 # 变更记录
 
+## v2.3.2 — 2026-12-02
+
+- 新增顶层 `🔔 Apple 推送` 策略组（默认 `🇭🇰 香港自动`，可一键切换日本/新加坡/美国或 `DIRECT`），接管 `push.apple.com`、`push-apple.com.akadns.net`、`17.0.0.0/8:5223` 及苹果裸 IP 长连接。
+- 将 `push.apple.com` 移出 `fake-ip-filter`，以便走代理时由海外节点远程解析苹果境外 APNs 服务器，解决国内直连 APNs 导致 Telegram / YouTube 等海外 App 无锁屏推送的问题。
+
 ## v2.3.1 & HTTPS module 1.0.15 — 2026-12-02
 
 - 内置 `dns`（含 `fake-ip-filter`）与 `sniffer`（跳过 `push.apple.com`），并将 `push.apple.com`、`push-apple.com.akadns.net`、`captive.apple.com`、国区 iCloud 及 `17.0.0.0/8` 固定直连，修复 iOS 锁屏/切网后 APNs 及 Telegram/YouTube 推送断连问题。

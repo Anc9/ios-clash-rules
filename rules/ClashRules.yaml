@@ -1,11 +1,11 @@
 # ClashRules / iOS 分流规则
-# 版本: v2.3.1
+# 版本: v2.3.2
 # 作者: Anc9 (GitHub: https://github.com/Anc9)
 # 更新日期: 2026-12-02
 # 适用客户端: ProjectClash / Clash-Client (Mihomo)
 # 这是「规则方案」文件：在配置库里选择本文件作为规则方案；原机场订阅继续作为节点来源。
-# 顶层显示 6 个策略组；地区组设置 hidden: true，可从「🚀 代理选择」等入口访问。
-# 内置 Fake-IP DNS 过滤与 Sniffer 跳过列表，保障 Apple APNs（push.apple.com）及 Telegram / YouTube 推送稳定。
+# 顶层显示 7 个策略组；地区组设置 hidden: true，可从「🚀 代理选择」等入口访问。
+# 内置 Fake-IP DNS 过滤与 Sniffer 跳过列表，并独立提供「🔔 Apple 推送」策略组（默认走香港代理，可一键切换直连或其他地区）。
 # url-test 测的是访问 204 检测地址的延迟，不等于下载速度或 AI 服务解锁能力。
 # 不包含节点、节点密码、订阅 URL。
 # 注意：ProjectClash 的原始(Original)模式不会套用单独导入的规则方案。
@@ -30,8 +30,6 @@ dns:
   fake-ip-filter:
     - "*.lan"
     - "*.local"
-    - "+.push.apple.com"
-    - "+.push-apple.com.akadns.net"
     - "captive.apple.com"
     - "time.*.com"
     - "time.*.gov"
@@ -113,6 +111,14 @@ proxy-groups:
   - 🇸🇬 新加坡自动
   - 🇹🇼 台湾自动
   - 🚀 代理选择
+- name: 🔔 Apple 推送
+  type: select
+  proxies:
+  - 🇭🇰 香港自动
+  - 🇯🇵 日本自动
+  - 🇸🇬 新加坡自动
+  - 🇺🇸 美国自动
+  - DIRECT
 - name: 🍎 Apple
   type: select
   proxies:
@@ -432,9 +438,10 @@ rules:
 - DOMAIN-SUFFIX,unionpay.com,DIRECT
 - DOMAIN-SUFFIX,95516.com,DIRECT
 
-# 3. Apple 推送与国区关键基础服务（始终直连，避免 🍎 Apple 切换美区或回退时断开 APNs 推送）
-- DOMAIN-SUFFIX,push.apple.com,DIRECT
-- DOMAIN-SUFFIX,push-apple.com.akadns.net,DIRECT
+# 3. Apple 推送（独立可控：默认走香港代理绕过国内直连干扰，也可一键切回 DIRECT）与国区关键基础服务
+- DOMAIN-SUFFIX,push.apple.com,🔔 Apple 推送
+- DOMAIN-SUFFIX,push-apple.com.akadns.net,🔔 Apple 推送
+- AND,((IP-CIDR,17.0.0.0/8,no-resolve),(DST-PORT,5223)),🔔 Apple 推送
 - DOMAIN,captive.apple.com,DIRECT
 - DOMAIN-SUFFIX,icloud.com.cn,DIRECT
 - DOMAIN-SUFFIX,icloud-content.com.cn,DIRECT
@@ -486,7 +493,7 @@ rules:
 # 10. 通用代理与国内分流
 - RULE-SET,cm-proxy,🚀 代理选择
 - RULE-SET,cm-cn,DIRECT
-# Apple 17.0.0.0/8 裸 IP 连接（主要为 APNs 5223/443 长连接）直连，防止落入 MATCH 走代理断推
-- IP-CIDR,17.0.0.0/8,DIRECT,no-resolve
+# Apple 17.0.0.0/8 裸 IP 连接（含 APNs 443 回退长连接）跟随 🔔 Apple 推送
+- IP-CIDR,17.0.0.0/8,🔔 Apple 推送,no-resolve
 - RULE-SET,cm-cnip,DIRECT,no-resolve
 - MATCH,🚀 代理选择
