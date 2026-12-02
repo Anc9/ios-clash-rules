@@ -7,6 +7,11 @@
 
 # 变更记录
 
+## v2.3.5 — 2026-12-02
+
+- 新增独立的顶层 `♾️ Meta` 策略组（默认 `🇺🇸 美国自动`，可选日本 / 新加坡 / 英国 / 加拿大 / 澳大利亚、AI 服务或通用代理），与 `🤖 AI 服务` 解耦。
+- 将 `meta.ai`、`meta.com`、`metaaivm.com`、`metaaiusercontent.com`、`muse.ai`、`facebook.com`、`fbcdn.net`、`fbsbx.com` 统一归入 `♾️ Meta`（排在 `cm-ai` 前），并拦截对应域名的 UDP 443（QUIC）。
+
 ## v2.3.4 — 2026-12-02
 
 - 补齐 `meta.com`（`ar.graph.meta.com`、`meta.graph.meta.com`）与 `www.facebook.com` 的 UDP 443（QUIC）拦截，消除日志中确认的 `↓ 0 KB ↑ 11 KB` QUIC 黑洞。

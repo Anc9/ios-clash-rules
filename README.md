@@ -5,6 +5,7 @@
 - `🔔 Apple 推送`：Apple APNs 推送（`push.apple.com`、`push-apple.com.akadns.net`、`17.0.0.0/8`）专用策略组，默认走 `🇭🇰 香港自动`（可随时切回 `DIRECT` 或日本/新加坡/美国）；走代理时需关闭 ProjectClash VPN 设置中的「排除 APNs 路由」
 - `🍎 Apple`：默认选 `🍎 Apple 自动`，优先直连；Apple 测试地址连接失败时依次回退香港、日本、美国自动节点。也可手动选直连、美国、香港或通用代理。`captive.apple.com` 与国区 iCloud 固定直连，不受切区影响
 - `🤖 AI 服务`：默认选 `🤖 AI 自动`（日本 / 新加坡 / 台湾 / 美国 / 英国回退），也可手动选香港或通用代理
+- `♾️ Meta`：Meta Muse / Meta AI / Facebook 独立策略组，默认走 `🇺🇸 美国自动`（可选日本 / 新加坡 / 英国 / 加拿大 / 澳大利亚或跟随 AI / 通用代理），与 ChatGPT/Claude/Gemini 互不干扰
 - `🎬 流媒体`：综合媒体（已完整包含 Netflix、Disney+、YouTube）及 Netflix IP 规则走香港 / 日本 / 新加坡 / 美国 / 台湾节点
 - `🛡 广告拦截`：`REJECT` 开启，`DIRECT` 关闭；统一管理远程 `ads.mrs`（去广告模块不再重复加载）
 - `dns` 与 `sniffer`：内置 `fake-ip-filter` 排除 `captive.apple.com`、局域网与 NTP/STUN，并通过 `sniffer.skip-domain` 跳过 `+.push.apple.com`、`+.push-apple.com.akadns.net`，以便 `🔔 Apple 推送` 走海外代理时由远端节点解析境外 APNs 服务器
