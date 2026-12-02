@@ -7,6 +7,11 @@
 
 # 变更记录
 
+## v2.3.4 — 2026-12-02
+
+- 补齐 `meta.com`（`ar.graph.meta.com`、`meta.graph.meta.com`）与 `www.facebook.com` 的 UDP 443（QUIC）拦截，消除日志中确认的 `↓ 0 KB ↑ 11 KB` QUIC 黑洞。
+- 将 `www.facebook.com` 一并归入 `🤖 AI 服务`，彻底统一 Meta Muse 全部请求出口。
+
 ## v2.3.3 — 2026-12-02
 
 - 针对 Meta Muse 频繁断连：拦截 `meta.ai`、`metaaivm.com`、`metaaiusercontent.com`、`muse.ai`、`graph.facebook.com` 的 UDP 443（QUIC）流量，强制回落 TCP HTTPS，避免 SS/IEPL 节点对 Meta QUIC 丢包黑洞（`↓ 0 KB`）。

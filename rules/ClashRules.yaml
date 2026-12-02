@@ -1,5 +1,5 @@
 # ClashRules / iOS 分流规则
-# 版本: v2.3.3
+# 版本: v2.3.4
 # 作者: Anc9 (GitHub: https://github.com/Anc9)
 # 更新日期: 2026-12-02
 # 适用客户端: ProjectClash / Clash-Client (Mihomo)
@@ -485,11 +485,14 @@ rules:
 - AND,((DOMAIN-SUFFIX,openai.com),(NETWORK,udp),(DST-PORT,443)),REJECT
 - AND,((DOMAIN-SUFFIX,chatgpt.com),(NETWORK,udp),(DST-PORT,443)),REJECT
 - AND,((DOMAIN-SUFFIX,meta.ai),(NETWORK,udp),(DST-PORT,443)),REJECT
+- AND,((DOMAIN-SUFFIX,meta.com),(NETWORK,udp),(DST-PORT,443)),REJECT
 - AND,((DOMAIN-SUFFIX,metaaivm.com),(NETWORK,udp),(DST-PORT,443)),REJECT
 - AND,((DOMAIN-SUFFIX,metaaiusercontent.com),(NETWORK,udp),(DST-PORT,443)),REJECT
 - AND,((DOMAIN-SUFFIX,muse.ai),(NETWORK,udp),(DST-PORT,443)),REJECT
 - AND,((DOMAIN,graph.facebook.com),(NETWORK,udp),(DST-PORT,443)),REJECT
+- AND,((DOMAIN,www.facebook.com),(NETWORK,udp),(DST-PORT,443)),REJECT
 - DOMAIN,graph.facebook.com,🤖 AI 服务
+- DOMAIN,www.facebook.com,🤖 AI 服务
 - DOMAIN-SUFFIX,meta.com,🤖 AI 服务
 - RULE-SET,cm-ai,🤖 AI 服务
 
