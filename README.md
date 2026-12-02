@@ -8,7 +8,7 @@
 - `🎬 流媒体`：综合媒体（已完整包含 Netflix、Disney+、YouTube）及 Netflix IP 规则走香港 / 日本 / 新加坡 / 美国 / 台湾节点
 - `🛡 广告拦截`：`REJECT` 开启，`DIRECT` 关闭；统一管理远程 `ads.mrs`（去广告模块不再重复加载）
 - `dns` 与 `sniffer`：内置 `fake-ip-filter` 排除 `captive.apple.com`、局域网与 NTP/STUN，并通过 `sniffer.skip-domain` 跳过 `+.push.apple.com`、`+.push-apple.com.akadns.net`，以便 `🔔 Apple 推送` 走海外代理时由远端节点解析境外 APNs 服务器
-- 各地区自动组为 `url-test`，测速目标 `https://www.gstatic.com/generate_204`，每 600 秒检查、容差 80 ms
+- 各地区自动组为 `url-test`，测速目标 `https://www.gstatic.com/generate_204`，每 600 秒检查、容差 150 ms
 - `url-test` 衡量的是测速目标的响应延迟，**不是下载带宽、稳定性或 AI 地区解锁保证**
 - Apple 组覆盖 `cm-apple-cn` 规则集及 `apple.com`、`apple.com.cn`、`icloud.com`、`itunes.com`、`mzstatic.com`、`cdn-apple.com`；自动组每 600 秒按需（`lazy: true`）检测 `https://apps.apple.com/` 的连通性，超时后按直连、香港、日本、美国的顺序回退。它无法判断某款美区 App 是否可下载；直连可用但需要美区出口时，手动选 `🇺🇸 美国自动`。切换后需重新发起 App Store 下载。应用可用地区仍受 Apple 账号的国家或地区限制。
 

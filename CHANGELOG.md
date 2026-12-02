@@ -7,6 +7,12 @@
 
 # 变更记录
 
+## v2.3.3 — 2026-12-02
+
+- 针对 Meta Muse 频繁断连：拦截 `meta.ai`、`metaaivm.com`、`metaaiusercontent.com`、`muse.ai`、`graph.facebook.com` 的 UDP 443（QUIC）流量，强制回落 TCP HTTPS，避免 SS/IEPL 节点对 Meta QUIC 丢包黑洞（`↓ 0 KB`）。
+- 将 `graph.facebook.com` 与 `meta.com` 统一归入 `🤖 AI 服务`，消除 Meta Muse 后端接口在香港与日本之间出口 IP 分裂的问题。
+- 将各地区 `url-test` 容差从 80 ms 提升至 150 ms，减少长连接/AI 沙箱会话因轻微延迟波动被频繁切节点。
+
 ## v2.3.2 — 2026-12-02
 
 - 新增顶层 `🔔 Apple 推送` 策略组（默认 `🇭🇰 香港自动`，可一键切换日本/新加坡/美国或 `DIRECT`），接管 `push.apple.com`、`push-apple.com.akadns.net`、`17.0.0.0/8:5223` 及苹果裸 IP 长连接。
