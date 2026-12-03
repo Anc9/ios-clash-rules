@@ -7,6 +7,7 @@
 - `🤖 AI 服务`：默认选 `🤖 AI 自动`（日本 / 新加坡 / 台湾 / 美国 / 英国回退），也可手动选香港或通用代理
 - `♾️ Meta`：Meta Muse / Meta AI / Facebook 独立策略组，默认走 `🇺🇸 美国自动`（可选日本 / 新加坡 / 英国 / 加拿大 / 澳大利亚或跟随 AI / 通用代理），与 ChatGPT/Claude/Gemini 互不干扰
 - `🎬 流媒体`：综合媒体（已完整包含 Netflix、Disney+、YouTube）及 Netflix IP 规则走香港 / 日本 / 新加坡 / 美国 / 台湾节点
+- `🎵 TikTok`：TikTok 独立策略组（默认 `🇯🇵 日本自动`，可选台湾 / 美国 / 新加坡 / 英国 / 韩国，排除香港），覆盖 `tiktok.mrs` 及 `byteoversea.com` / `ibytedtos.com` / `ibyteimg.com` 等字节海外域名，不波及国内抖音 `snssdk.com`
 - `🛡 广告拦截`：`REJECT` 开启，`DIRECT` 关闭；统一管理远程 `ads.mrs`（去广告模块不再重复加载）
 - `dns` 与 `sniffer`：内置 `fake-ip-filter` 排除 `captive.apple.com`、局域网与 NTP/STUN，并通过 `sniffer.skip-domain` 跳过 `+.push.apple.com`、`+.push-apple.com.akadns.net`，以便 `🔔 Apple 推送` 走海外代理时由远端节点解析境外 APNs 服务器
 - 各地区自动组为 `url-test`，测速目标 `https://www.gstatic.com/generate_204`，每 600 秒检查、容差 150 ms

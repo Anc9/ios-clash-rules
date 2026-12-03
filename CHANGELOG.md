@@ -7,6 +7,12 @@
 
 # 变更记录
 
+## v2.3.6 — 2026-12-03
+
+- 新增独立顶层 `🎵 TikTok` 策略组（默认 `🇯🇵 日本自动`，可选台湾 / 美国 / 新加坡 / 英国 / 韩国，排除被 TikTok 封锁的香港节点）。
+- 引入 `cm-tiktok`（`tiktok.mrs`）并补齐 `byteoversea.com`、`ibytedtos.com`、`ibyteimg.com`、`bytegecko-i18n.com`、`byteintlapi.com`、`isnssdk.com`、`ipstatp.com`、`sgpstatp.com`、`ttwebview.com`、`mssdk-bu.bytedance.com` 等字节海外域名（保留 `snssdk.com` 直连避免影响国内抖音）。
+- 将 `🎵 TikTok` 规则置于 `cm-ads` 与 `cm-media` 之前，防止 `cm-ads` 误拦 `mcs*.tiktokv.*`/`mssdk` 初始化接口，并拦截 TikTok 核心域名 UDP 443（QUIC）回落 TCP HTTPS。
+
 ## v2.3.5 — 2026-12-02
 
 - 新增独立的顶层 `♾️ Meta` 策略组（默认 `🇺🇸 美国自动`，可选日本 / 新加坡 / 英国 / 加拿大 / 澳大利亚、AI 服务或通用代理），与 `🤖 AI 服务` 解耦。
