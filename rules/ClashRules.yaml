@@ -564,6 +564,8 @@ rules:
 # 10. 反重力（Gemini Antigravity 及其 Google 后端，单独策略组便于切换出口）
 - AND,((DOMAIN-SUFFIX,openai.com),(NETWORK,udp),(DST-PORT,443)),REJECT
 - AND,((DOMAIN-SUFFIX,chatgpt.com),(NETWORK,udp),(DST-PORT,443)),REJECT
+- AND,((IP-CIDR,74.125.247.130/32,no-resolve),(NETWORK,udp),(DST-PORT,3478)),🪐 反重力
+- AND,((IP-CIDR,74.125.247.130/32,no-resolve),(NETWORK,tcp),(DST-PORT,3478)),🪐 反重力
 - DOMAIN,oauth2.googleapis.com,🪐 反重力
 - DOMAIN,oauthaccountmanager.googleapis.com,🪐 反重力
 - DOMAIN,aicode.googleapis.com,🪐 反重力
