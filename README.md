@@ -1,55 +1,18 @@
-# Clash iOS Rules
-
-适用于 [ProjectClash/Clash-Client](https://github.com/ProjectClash/Clash-Client) 的个人分流规则方案。
-
-> 当前版本 **v1.5（待 iOS 实机完整验证）**。这不是机场节点订阅，也不是一份包含节点的独立完整配置。
-
-## 目标
-
-- 使用机场订阅作为**节点来源**，让节点跟随原订阅更新
-- 使用本仓库 YAML 作为**规则方案**，与节点来源分开维护
-- 顶层只保留 4 个策略组：`🚀 代理选择`、`🤖 AI 服务`、`🎬 流媒体`、`🛡 广告拦截`
-- 地区节点通过 `include-all` 和名称正则分组，地区内使用 `url-test` 进行低延迟自动选择
-- 国内直连、国外代理、AI 独立、流媒体独立、轻度广告拦截
-
-## 规则文件
-
-[`rules/ClashRules.yaml`](rules/ClashRules.yaml)
-
-测试 AI 兜底时，请使用单独的规则方案文件，不要覆盖正在使用的 `ClashRules` 链接：
-
-[`rules/ClashRules-AI-Fallback.yaml`](rules/ClashRules-AI-Fallback.yaml)
-
-Raw 地址：
-
-`https://raw.githubusercontent.com/Anc9/ios-clash-rules/main/rules/ClashRules-AI-Fallback.yaml`
-
-该测试方案只在日本、新加坡、美国、台湾和英国节点之间自动切换，香港节点不参与 AI 兜底。建议在 ProjectClash 中作为新的规则来源导入，或配合新建配置测试。
-
-本仓库为 Public，可使用固定 Raw URL：
-
-`https://raw.githubusercontent.com/Anc9/ios-clash-rules/main/rules/ClashRules.yaml`
-
-**注意：** Raw URL 仅包含无凭据的规则方案；不要把 GitHub 访问令牌或机场订阅密钥写进 YAML。
-
-## ProjectClash 使用方法
-
-1. 「配置中心」→「节点库」：保留你的机场订阅并启用自动更新
-2. 「配置中心」→「规则库」：添加/导入本仓库的 YAML 规则方案
-3. 「配置中心」→「配置库」：编辑运行中的配置，保留机场作为节点来源
-4. 在「规则方案」中选择导入的方案，而不是「原始（Original）」
-5. 保存、重新启用配置后检查「代理」中的地区组和实际路由
-
-不要直接删除仍被原配置引用的旧规则来源。先切换运行中的规则方案，再按需清理。
-
 ## 策略说明
 
 - `🚀 代理选择`：香港 / 日本 / 新加坡 / 美国 / 台湾 / 其他地区 / 全球自动
-- `🤖 AI 服务`：香港 / 日本 / 美国 / 新加坡自动，亦可跟随普通代理
-- `🎬 流媒体`：Netflix、Disney+、YouTube 及综合媒体规则走香港 / 日本 / 新加坡 / 美国节点
-- `🛡 广告拦截`：`REJECT` 开启，`DIRECT` 关闭
-- 各地区自动组为 `url-test`，测速目标 `https://www.gstatic.com/generate_204`，每 600 秒检查、容差 80 ms
+- `✈️ Telegram`：Telegram 专用手动选择，提供香港 / 日本 / 新加坡（DC5）/ 台湾自动组及通用代理
+- `🔔 Apple 推送`：Apple APNs 推送（`push.apple.com`、`push-apple.com.akadns.net`、`17.0.0.0/8`）专用策略组，默认走 `🇭🇰 香港自动`（可随时切回 `DIRECT` 或日本/新加坡/美国）；走代理时需关闭 ProjectClash VPN 设置中的「排除 APNs 路由」
+- `🍎 Apple`：默认选 `🍎 Apple 自动`，优先直连；Apple 测试地址连接失败时依次回退香港、日本、美国自动节点。也可手动选直连、美国、香港或通用代理。`captive.apple.com` 与国区 iCloud 固定直连，不受切区影响
+- `🤖 AI 服务`：默认选 `🤖 AI 自动`（日本 / 新加坡 / 台湾 / 美国 / 英国回退），也可手动选香港或通用代理
+- `♾️ Meta`：Meta Muse / Meta AI / Facebook 独立策略组，默认走 `🇺🇸 美国自动`（可选日本 / 新加坡 / 英国 / 加拿大 / 澳大利亚或跟随 AI / 通用代理），与 ChatGPT/Claude/Gemini 互不干扰
+- `🎬 流媒体`：综合媒体（已完整包含 Netflix、Disney+、YouTube）及 Netflix IP 规则走香港 / 日本 / 新加坡 / 美国 / 台湾节点
+- `🎵 TikTok`：TikTok 独立策略组（默认 `🇯🇵 日本自动`，可选台湾 / 美国 / 新加坡 / 英国 / 韩国，排除香港），覆盖 `tiktok.mrs` 及 `byteoversea.com` / `ibytedtos.com` / `ibyteimg.com` 等字节海外域名，不波及国内抖音 `snssdk.com`
+- `🛡 广告拦截`：`REJECT` 开启，`DIRECT` 关闭；统一管理远程 `ads.mrs`（去广告模块不再重复加载）
+- `dns` 与 `sniffer`：内置 `fake-ip-filter` 排除 `captive.apple.com`、局域网与 NTP/STUN，并通过 `sniffer.skip-domain` 跳过 `+.push.apple.com`、`+.push-apple.com.akadns.net`，以便 `🔔 Apple 推送` 走海外代理时由远端节点解析境外 APNs 服务器
+- 各地区自动组为 `url-test`，测速目标 `https://www.gstatic.com/generate_204`，每 600 秒检查、容差 150 ms
 - `url-test` 衡量的是测速目标的响应延迟，**不是下载带宽、稳定性或 AI 地区解锁保证**
+- Apple 组覆盖 `cm-apple-cn` 规则集及 `apple.com`、`apple.com.cn`、`icloud.com`、`itunes.com`、`mzstatic.com`、`cdn-apple.com`；自动组每 600 秒按需（`lazy: true`）检测 `https://apps.apple.com/` 的连通性，超时后按直连、香港、日本、美国的顺序回退。它无法判断某款美区 App 是否可下载；直连可用但需要美区出口时，手动选 `🇺🇸 美国自动`。切换后需重新发起 App Store 下载。应用可用地区仍受 Apple 账号的国家或地区限制。
 
 ## 修改与验证
 
@@ -72,36 +35,45 @@ GitHub Actions 会自动运行同样的结构检查。它无法替代 iOS 真机
 
 ## HTTPS 去广告模块
 
-模块与分流规则分开维护，但同在本仓库：
+模块清单和聚合关系见 [`docs/MODULES.md`](docs/MODULES.md) 与 [`modules/manifest.yaml`](modules/manifest.yaml)。
+
+支持一个聚合链接一次性导入全部模块：
+
+[`modules/All-HTTPS-AdBlock.stoverride`](modules/All-HTTPS-AdBlock.stoverride)
+
+`https://raw.githubusercontent.com/Anc9/ios-clash-rules/https-module/modules/All-HTTPS-AdBlock.stoverride`
+
+修改 HTTPS 模块后，除了结构校验，还应运行：
+
+```bash
+python scripts/check_aggregate.py
+python scripts/test_module_matchers.py
+```
+
+聚合模块包含去广告和全部 App Rewrite，并试验性处理米家 `home.mi.com` 的两个开屏 `openingBanner` 接口，以及什么值得买的 `app-api.smzdm.com/util/loading` 开屏和 `homepage-api.smzdm.com/v3/home` 首页响应。开屏响应会把展示时间推迟到 2040 年并关闭 `is_show_ad`，首页响应会移除顶部 banner、红包组件和标记为广告的信息流项。使用聚合模块时不要再同时启用下面的独立模块；独立模块适合单独排查某个 App。
+
+去广告规则合并为一个模块；单个 App 的 Rewrite 独立启用。
+
+### 域名广告拦截
 
 [`modules/Domestic-AdBlock.stoverride`](modules/Domestic-AdBlock.stoverride)
 
-Raw 导入地址：
+`https://raw.githubusercontent.com/Anc9/ios-clash-rules/https-module/modules/Domestic-AdBlock.stoverride`
 
-`https://raw.githubusercontent.com/Anc9/ios-clash-rules/main/modules/Domestic-AdBlock.stoverride`
+负责国内常见 App 的精确广告域名拦截（远程 `ads.mrs` 统一由 `ClashRules.yaml` 的 `cm-ads` 管理，避免在 iOS 重复加载）。
 
-当前模块针对 QQ/腾讯广告接口、淘宝/闲鱼、京东、高德、美团、中国联通、哔哩哔哩等常见广告域名，并对闲鱼、淘宝、腾讯新闻的少量开屏接口做精确拒绝。模块包含一个每天检查一次的远程广告规则集，并补充 B 站开屏响应字段清理和开屏素材 CDN 路径的精确拦截；不加载远程脚本、不包含 VIP 解锁，也不修改正常业务响应。固定的精确广告规则仍保留在模块中。
+### 单个 App Rewrite
 
-在 Clash 的「Modules」中添加后，按官方流程安装并信任证书，再打开 HTTPS Decryption。普通域名拦截可直接生效；需要接口级拒绝的条目要求证书状态为 Ready。广告接口会随 App 版本变化，遇到漏网或误杀时应先在 Modules 中关闭模块，再根据 Activity 日志逐项调整。
+| 模块 | 作用 |
+| --- | --- |
+| [`Bilibili-AppRewrite.stoverride`](modules/Bilibili-AppRewrite.stoverride) | 哔哩哔哩开屏响应和 CDN |
+| [`Weibo-AppRewrite.stoverride`](modules/Weibo-AppRewrite.stoverride) | 微博开屏、信息流广告和仅保留热搜的发现页 |
+| [`Goofish-AppRewrite.stoverride`](modules/Goofish-AppRewrite.stoverride) | 闲鱼开屏 JSON |
+| [`Taobao-AppRewrite.stoverride`](modules/Taobao-AppRewrite.stoverride) | 淘宝开屏和广告 JSON |
+| [`QQNews-AppRewrite.stoverride`](modules/QQNews-AppRewrite.stoverride) | 腾讯新闻开屏 JSON |
+| [`JD-AppRewrite.stoverride`](modules/JD-AppRewrite.stoverride) | 京东开屏 JSON |
+| [`Xiaohongshu-AppRewrite.stoverride`](modules/Xiaohongshu-AppRewrite.stoverride) | 小红书信息流广告响应 |
+
+每个 App Rewrite 模块只处理自己的域名和响应。当前已扩展哔哩哔哩动态/直播、闲鱼页面推荐、京东开屏、微博信息流广告过滤和发现页热搜保留，以及小红书发现页信息流广告过滤。微博发现页会保留“微博热搜”，并移除榜单、同城、超话、常看的人、热门话题和热门视频模块。可以单独启用；需要 HTTPS 解密的条目要求证书状态为 Ready。遇到误杀时只关闭对应 App 模块，再根据 Activity 日志调整。
 
 ## 规则集来源
-
-本仓库的路由结构和策略组由本仓库维护；远程 MRS 规则集来自 [DustinWin/ruleset_geodata](https://github.com/DustinWin/ruleset_geodata)，使用其 [mihomo-ruleset 发布文件](https://github.com/DustinWin/ruleset_geodata/releases/tag/mihomo-ruleset)。
-
-当前引用的规则集：
-
-| 文件 | 用途 |
-| --- | --- |
-| `private.mrs` / `privateip.mrs` | 私有网络域名与 IP |
-| `apple-cn.mrs` / `microsoft-cn.mrs` | 苹果中国、微软中国 |
-| `ai.mrs` / `ads.mrs` | AI 服务、广告域名 |
-| `netflix.mrs` / `disney.mrs` / `youtube.mrs` / `media.mrs` | 流媒体域名 |
-| `netflixip.mrs` / `mediaip.mrs` | 流媒体 IP |
-| `proxy.mrs` / `cn.mrs` | 国外域名、国内域名 |
-| `telegramip.mrs` / `cnip.mrs` | Telegram IP、国内 IP |
-
-规则文件中的每个规则集设置为每 24 小时检查一次。第三方规则集的具体内容和更新节奏由其上游项目决定，本仓库只负责引用和组合，不复制维护这些 MRS 文件。
-
-## License
-
-MIT License，详见 [`LICENSE`](LICENSE)。
