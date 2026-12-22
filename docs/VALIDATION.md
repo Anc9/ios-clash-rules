@@ -5,6 +5,8 @@
 - [ ] 所有 RULE-SET 均有同名 rule-provider
 - [ ] 所有代理策略均有同名 proxy-group，MATCH 是最后一条
 - [ ] 文件不包含订阅 URL、密码、UUID 或实际代理节点
+- [ ] 聚合模块覆盖清单中的独立模块（`python scripts/check_aggregate.py`）
+- [ ] URL 回归样例全部命中（`python scripts/test_module_matchers.py`）
 
 ## iOS 真机
 - [ ] 机场订阅刷新后，新增/删除的节点同步到对应地区
