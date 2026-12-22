@@ -87,10 +87,21 @@ proxy-groups:
   - 🇬🇧 英国自动
   - 🇭🇰 香港自动
   - 🚀 代理选择
+- name: 🌐 Google 服务
+  type: select
+  icon: https://cdn.jsdelivr.net/gh/guaishouxiaoqi/icons@master/Color/Gemini.png
+  proxies:
+  - 🇺🇸 美国自动
+  - 🇯🇵 日本自动
+  - 🇸🇬 新加坡自动
+  - 🇬🇧 英国自动
+  - 🤖 AI 自动
+  - 🚀 代理选择
 - name: 🪐 反重力
   type: select
   icon: https://cdn.jsdelivr.net/gh/guaishouxiaoqi/icons@master/Color/Gemini.png
   proxies:
+  - 🌐 Google 服务
   - 🤖 AI 自动
   - 🇺🇸 美国自动
   - 🇯🇵 日本自动
@@ -561,19 +572,22 @@ rules:
 - DOMAIN-SUFFIX,fbcdn.net,♾️ Meta
 - DOMAIN-SUFFIX,fbsbx.com,♾️ Meta
 
-# 10. 反重力（Gemini Antigravity 及其 Google 后端，单独策略组便于切换出口）
+# 10. Google 服务与反重力（Google 域名、Gemini Antigravity 后端和 TURN 连接统一出口）
 - AND,((DOMAIN-SUFFIX,openai.com),(NETWORK,udp),(DST-PORT,443)),REJECT
 - AND,((DOMAIN-SUFFIX,chatgpt.com),(NETWORK,udp),(DST-PORT,443)),REJECT
-- AND,((IP-CIDR,74.125.247.130/32,no-resolve),(NETWORK,udp),(DST-PORT,3478)),🪐 反重力
-- AND,((IP-CIDR,74.125.247.130/32,no-resolve),(NETWORK,tcp),(DST-PORT,3478)),🪐 反重力
-- DOMAIN,oauth2.googleapis.com,🪐 反重力
-- DOMAIN,oauthaccountmanager.googleapis.com,🪐 反重力
-- DOMAIN,aicode.googleapis.com,🪐 反重力
-- DOMAIN,cloudcode-pa.googleapis.com,🪐 反重力
-- DOMAIN,rt.turns.goog,🪐 反重力
-- DOMAIN,gemini.google.com,🪐 反重力
-- DOMAIN-SUFFIX,antigravity.google,🪐 反重力
-- DOMAIN-SUFFIX,antigravity.googleusercontent.com,🪐 反重力
+- AND,((IP-CIDR,74.125.247.130/32,no-resolve),(NETWORK,udp),(DST-PORT,3478)),🌐 Google 服务
+- AND,((IP-CIDR,74.125.247.130/32,no-resolve),(NETWORK,tcp),(DST-PORT,3478)),🌐 Google 服务
+- DOMAIN,oauth2.googleapis.com,🌐 Google 服务
+- DOMAIN,oauthaccountmanager.googleapis.com,🌐 Google 服务
+- DOMAIN,aicode.googleapis.com,🌐 Google 服务
+- DOMAIN,cloudcode-pa.googleapis.com,🌐 Google 服务
+- DOMAIN,rt.turns.goog,🌐 Google 服务
+- DOMAIN,gemini.google.com,🌐 Google 服务
+- DOMAIN-SUFFIX,antigravity.google,🌐 Google 服务
+- DOMAIN-SUFFIX,antigravity.googleusercontent.com,🌐 Google 服务
+- DOMAIN-SUFFIX,googleapis.com,🌐 Google 服务
+- DOMAIN-SUFFIX,googleusercontent.com,🌐 Google 服务
+- DOMAIN-SUFFIX,google.com,🌐 Google 服务
 
 # 11. 其他 AI 服务
 - RULE-SET,cm-ai,🤖 AI 服务
