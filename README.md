@@ -15,7 +15,7 @@
 - `🍎 Apple`：默认选 `🍎 Apple 自动`，优先直连；Apple 测试地址连接失败时依次回退香港、日本、美国自动节点。也可手动选直连、美国、香港或通用代理。`captive.apple.com` 与国区 iCloud 固定直连，不受切区影响
 - `🤖 AI 服务`：默认选 `🤖 AI 自动`（日本 / 新加坡 / 台湾 / 美国 / 英国回退），也可手动选香港或通用代理
 - `🌐 Google 服务`：Google / Google APIs / OAuth / Gemini / FCM 推送统一出口，默认 `🇺🇸 美国自动`，支持切换日/新/台/英自动组或直接下滑锁定单个节点；已对 Google HTTPS API 拦截 UDP 443（QUIC）回落 TCP HTTP/2
-- `🪐 反重力`：Gemini Antigravity 后端及 WebRTC STUN/TURN 通道（`*.turns.goog`、`stun*.l.google.com` 与 Google TURN 专用 IP 段）的独立策略组，默认跟随 `🌐 Google 服务` 保持同出口，也支持独立切低延迟地区或直接锁定单个支持 UDP 的稳定节点防 `url-test` 抖动
+- `🪐 反重力`：Gemini Antigravity 后端、OAuth 登录及 WebRTC TURN/STUN 通道（`*.turns.goog`、`stun*.l.google.com` 与 Google TURN 专用 IP 段）的独立策略组，默认跟随 `🌐 Google 服务`；已拦截 Google TURN/STUN 的 UDP 流量，强制走并行建立的 `TCP 3478` / `TLS 443` 高速 TCP 通道，规避机场 UDP 假通/限速导致的 16s DTLS 重试循环
 - `♾️ Meta`：Meta Muse / Meta AI / Facebook 独立策略组，默认走 `🇺🇸 美国自动`（可选日本 / 新加坡 / 英国 / 加拿大 / 澳大利亚或跟随 AI / 通用代理），与 ChatGPT/Claude/Gemini 互不干扰
 - `🎬 流媒体`：综合媒体（已完整包含 Netflix、Disney+、YouTube）及 Netflix IP 规则走香港 / 日本 / 新加坡 / 美国 / 台湾节点
 - `🎵 TikTok`：TikTok 独立策略组（默认 `🇯🇵 日本自动`，可选台湾 / 美国 / 新加坡 / 英国 / 韩国，排除香港），覆盖 `tiktok.mrs` 及 `byteoversea.com` / `ibytedtos.com` / `ibyteimg.com` 等字节海外域名，不波及国内抖音 `snssdk.com`

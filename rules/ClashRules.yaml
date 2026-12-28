@@ -1,5 +1,5 @@
 # ClashRules / iOS 分流规则
-# 版本: v2.3.7
+# 版本: v2.3.8
 # 作者: Anc9 (GitHub: https://github.com/Anc9)
 # 更新日期: 2026-12-28
 # 适用客户端: ProjectClash / Clash-Client (Mihomo)
@@ -535,7 +535,7 @@ rules:
 - DOMAIN,lf16-pkgcdn.pitaya-clientai.com,🎵 TikTok
 - DOMAIN,mssdk-bu.bytedance.com,🎵 TikTok
 
-# 5. Google / Antigravity HTTPS API 禁 QUIC（避免退出重连撞上机场 UDP 443 黑洞；不拦截 turns.goog 保留 TURN 通道）与推送统一出口，再执行全局广告拦截
+# 5. Google / Antigravity HTTPS API 禁 QUIC（避免退出重连撞上机场 UDP 443 黑洞）与推送统一出口，再执行全局广告拦截
 - AND,((DOMAIN-SUFFIX,antigravity.google),(NETWORK,udp),(DST-PORT,443)),REJECT
 - AND,((DOMAIN-SUFFIX,antigravity-unleash.goog),(NETWORK,udp),(DST-PORT,443)),REJECT
 - AND,((DOMAIN-SUFFIX,usercontent.goog),(NETWORK,udp),(DST-PORT,443)),REJECT
@@ -590,7 +590,27 @@ rules:
 - DOMAIN-SUFFIX,fbcdn.net,♾️ Meta
 - DOMAIN-SUFFIX,fbsbx.com,♾️ Meta
 
-# 10. 反重力（Antigravity 后端与 WebRTC STUN/TURN 通道；默认跟随 🌐 Google 服务保持与 OAuth/FCM 同出口，也可单独锁定低延迟/支持 UDP 的单节点）
+# 10. 反重力（Antigravity 后端、OAuth 与 WebRTC TURN/STUN；默认跟随 🌐 Google 服务，单切本组时全链路同出口）
+# 拦截 Google TURN/STUN 的 UDP（实测机场 IEPL 节点 UDP 3478 存在小包 Allocate 假通、大包 DTLS 16.6s 超时循环，家宽 UDP 限速 ~70KB/s），
+# 让 iOS 端直接选用并行建立的 TCP 3478 / TLS 443 (rt.turns.goog) 高速 TCP TURN 通道
+- AND,((DOMAIN-SUFFIX,turns.goog),(NETWORK,udp)),REJECT
+- AND,((DOMAIN,stun.l.google.com),(NETWORK,udp)),REJECT
+- AND,((DOMAIN,stun1.l.google.com),(NETWORK,udp)),REJECT
+- AND,((DOMAIN,stun2.l.google.com),(NETWORK,udp)),REJECT
+- AND,((DOMAIN,stun3.l.google.com),(NETWORK,udp)),REJECT
+- AND,((DOMAIN,stun4.l.google.com),(NETWORK,udp)),REJECT
+- AND,((IP-CIDR,74.125.247.0/24,no-resolve),(NETWORK,udp)),REJECT
+- AND,((IP-CIDR,74.125.250.0/24,no-resolve),(NETWORK,udp)),REJECT
+- AND,((IP-CIDR,142.250.82.0/24,no-resolve),(NETWORK,udp)),REJECT
+- AND,((IP-CIDR6,2001:4860:4864::/48,no-resolve),(NETWORK,udp)),REJECT
+- AND,((IP-CIDR,74.125.0.0/16,no-resolve),(NETWORK,udp),(DST-PORT,3478)),REJECT
+- AND,((IP-CIDR,74.125.0.0/16,no-resolve),(NETWORK,udp),(DST-PORT,5349)),REJECT
+- AND,((IP-CIDR,74.125.0.0/16,no-resolve),(NETWORK,udp),(DST-PORT,19302-19309)),REJECT
+- AND,((IP-CIDR,142.250.0.0/15,no-resolve),(NETWORK,udp),(DST-PORT,3478)),REJECT
+- AND,((IP-CIDR,142.250.0.0/15,no-resolve),(NETWORK,udp),(DST-PORT,5349)),REJECT
+- AND,((IP-CIDR,142.250.0.0/15,no-resolve),(NETWORK,udp),(DST-PORT,19302-19309)),REJECT
+- DOMAIN,oauth2.googleapis.com,🪐 反重力
+- DOMAIN,oauthaccountmanager.googleapis.com,🪐 反重力
 - DOMAIN-SUFFIX,antigravity.google,🪐 反重力
 - DOMAIN-SUFFIX,antigravity.googleusercontent.com,🪐 反重力
 - DOMAIN,antigravity.static.usercontent.goog,🪐 反重力
@@ -610,7 +630,7 @@ rules:
 - DOMAIN,stun2.l.google.com,🪐 反重力
 - DOMAIN,stun3.l.google.com,🪐 反重力
 - DOMAIN,stun4.l.google.com,🪐 反重力
-# Google TURN/STUN 专用中继网段（全端口兜底，覆盖 300 Try Alternate 裸 IP、STUN、TURNS 及动态中继端口，防止落入 MATCH 造成出口分裂）
+# Google TURN/STUN 专用中继网段（TCP/TLS 通道全端口兜底，覆盖 TCP 3478 / TLS 443 / 5349）
 - IP-CIDR,74.125.247.0/24,🪐 反重力,no-resolve
 - IP-CIDR,74.125.250.0/24,🪐 反重力,no-resolve
 - IP-CIDR,142.250.82.0/24,🪐 反重力,no-resolve
@@ -622,9 +642,7 @@ rules:
 - AND,((IP-CIDR,142.250.0.0/15,no-resolve),(DST-PORT,5349)),🪐 反重力
 - AND,((IP-CIDR,142.250.0.0/15,no-resolve),(DST-PORT,19302-19309)),🪐 反重力
 
-# 11. Google 服务（OAuth / Gemini / Google APIs 统一出口）
-- DOMAIN,oauth2.googleapis.com,🌐 Google 服务
-- DOMAIN,oauthaccountmanager.googleapis.com,🌐 Google 服务
+# 11. Google 服务（Gemini / Google APIs 统一出口）
 - DOMAIN,gemini.google.com,🌐 Google 服务
 - DOMAIN-SUFFIX,gemini.google,🌐 Google 服务
 - DOMAIN-SUFFIX,gemini.gstatic.com,🌐 Google 服务
