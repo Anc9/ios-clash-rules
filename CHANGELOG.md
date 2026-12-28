@@ -1,11 +1,17 @@
-## v2.2.4 — 2026-11-16
-
-- 将普通分流与 AI 自动兜底合并为单一 ClashRules.yaml
-- AI 自动兜底移除美国节点
-- 修复校验脚本对 AND 规则的解析
-- 保留 HTTPS 模块与聚合模块
-
 # 变更记录
+
+## v2.3.7 — 2026-12-28
+
+- **优化 Antigravity（反重力）iOS 端连接与退出重连速度**：
+  - 修复 `🪐 反重力` 策略组无规则引用的“空挂组”问题：将全部反重力后端域名（补齐此前漏入 `cm-ai` 的 `antigravity.static.usercontent.goog`、`antigravity-unleash.goog`、`antigravity-pa.googleapis.com`、`antigravity.googleapis.com`、`aicode.clients*.google.com`、`daily-cloudcode-pa*.googleapis.com`、`cloudaicompanion.googleapis.com`）与 WebRTC STUN/TURN 规则（`*.turns.goog`、`stun*.l.google.com`）统一归入 `🪐 反重力`（默认跟随 `🌐 Google 服务`，保持与 OAuth/FCM 同出口）。
+  - 修复原 `74.125.247.130/32:3478` 硬编码过窄导致 `rt.turns.goog`（当前解析 `.129`）、`stun.l.google.com`（`74.125.250.129`）及 TURN `300 Try Alternate` / 动态中继端口漏入 `MATCH`（香港）造成出口分裂的问题：改为覆盖 Google TURN/STUN 专用网段全端口（`74.125.247.0/24`、`74.125.250.0/24`、`142.250.82.0/24`、`2001:4860:4864::/48`）及 `74.125.0.0/16`、`142.250.0.0/15` 的 `3478`/`5349`/`19302-19309` 端口。
+  - 拦截 Google / Antigravity HTTPS API 的 UDP 443（QUIC）回落 TCP HTTP/2/gRPC（刻意放过 `turns.goog` 保留 TURN 通道），避免 App 退出重连时因缓存 `Alt-Svc: h3` 撞上机场 UDP 443 黑洞。
+  - 将 Google / FCM 推送注册与通道（`fcm.googleapis.com`、`mtalk.google.com`、`firebaseinstallations.googleapis.com`、`notifications-pa.googleapis.com`）及 `gstatic.com`、`gemini.google`、`.goog` 统一到 `🌐 Google 服务`。
+  - 显式设置 `ipv6: false`、`dns.ipv6: false`、`unified-delay: true`、`tcp-concurrent: true`、`keep-alive-idle: 15`、`keep-alive-interval: 15`，并在 `sniffer` TLS 端口补齐 `5349`（TURNS TLS），减少 iOS 双栈 AAAA 超时与退出重连僵死连接等待。
+  - 为 `🌐 Google 服务`（补齐 `🇹🇼 台湾自动`）与 `🪐 反重力` 增加 `include-all: true`，既保留自动地区组，也支持直接下滑固定单个低延迟/支持 UDP 的节点防止 `url-test` 切节点打断 WebRTC 会话。
+- **校验与文档清理**：
+  - `scripts/validate.py` 新增孤儿策略组与组内重复代理检查。
+  - 整理规则注释序号，将 OpenAI/ChatGPT UDP 443 拦截归位到 AI 服务小节；修复 `README.md` 残缺头尾与旧分支 Raw 链接，整理 `CHANGELOG.md` 顺序。
 
 ## v2.3.6 — 2026-12-03
 
@@ -90,3 +96,10 @@
 ## v2.2.7 — 2026-11-16
 
 - 增加 `msmp.abchina.com.cn` 子域名的 `REJECT` 拦截规则。
+
+## v2.2.4 — 2026-11-16
+
+- 将普通分流与 AI 自动兜底合并为单一 ClashRules.yaml
+- AI 自动兜底移除美国节点
+- 修复校验脚本对 AND 规则的解析
+- 保留 HTTPS 模块与聚合模块

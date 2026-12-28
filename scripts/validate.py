@@ -35,13 +35,18 @@ assert rules[-1].startswith("MATCH,"), "last rule must be MATCH"
 assert sum(1 for r in rules if r.startswith("MATCH,")) == 1, "exactly one MATCH rule required"
 
 builtins = {"DIRECT", "REJECT", "REJECT-DROP", "PASS", "COMPATIBLE", "GLOBAL"}
+referenced_groups = set()
 for group in groups:
     assert group["type"] in {"select", "url-test", "fallback", "load-balance"}, group
-    for target in group.get("proxies", []):
+    proxies = group.get("proxies", [])
+    assert len(proxies) == len(set(proxies)), f"duplicate proxies in group {group['name']!r}"
+    for target in proxies:
         assert target in names or target in builtins, f"unknown proxy group reference {target!r}"
+        if target in names:
+            referenced_groups.add(target)
     if group.get("type") == "url-test":
         assert group.get("url"), f"missing url-test URL in {group['name']!r}"
-        assert group.get("include-all") or group.get("proxies"), f"empty url-test group {group['name']!r}"
+        assert group.get("include-all") or proxies, f"empty url-test group {group['name']!r}"
     for k in ("filter", "exclude-filter"):
         if k in group:
             re.compile(group[k])
@@ -59,6 +64,11 @@ for rule in rules:
     else:
         target = parts[-1] if parts[0] == "MATCH" else parts[2]
     assert target in names or target in builtins, f"unknown target in rule: {rule}"
+    if target in names:
+        referenced_groups.add(target)
+
+unreferenced_groups = [name for name in names if name not in referenced_groups]
+assert not unreferenced_groups, f"unreferenced proxy groups: {unreferenced_groups}"
 
 for name, provider in providers.items():
     assert provider.get("type") == "http", f"unexpected provider type {name}"
