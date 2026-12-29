@@ -44,12 +44,25 @@ for group in groups:
         assert target in names or target in builtins, f"unknown proxy group reference {target!r}"
         if target in names:
             referenced_groups.add(target)
-    if group.get("type") == "url-test":
-        assert group.get("url"), f"missing url-test URL in {group['name']!r}"
-        assert group.get("include-all") or proxies, f"empty url-test group {group['name']!r}"
+    if group.get("type") in {"url-test", "fallback"}:
+        assert group.get("url"), f"missing health-check URL in {group['name']!r}"
+        assert isinstance(group.get("interval"), int) and group["interval"] > 0, (
+            f"invalid interval in {group['name']!r}"
+        )
+        assert group.get("include-all") or proxies, f"empty health-check group {group['name']!r}"
     for k in ("filter", "exclude-filter"):
         if k in group:
             re.compile(group[k])
+
+dns = config.get("dns", {})
+if isinstance(dns, dict):
+    policy = dns.get("nameserver-policy", {})
+    if isinstance(policy, dict):
+        for key in policy:
+            if isinstance(key, str) and key.startswith("rule-set:"):
+                for rs_name in key[len("rule-set:"):].split(","):
+                    rs_name = rs_name.strip()
+                    assert rs_name in providers, f"unknown rule-set in dns.nameserver-policy: {rs_name!r}"
 
 for rule in rules:
     parts = rule.split(",")

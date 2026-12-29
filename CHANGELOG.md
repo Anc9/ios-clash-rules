@@ -1,5 +1,13 @@
 # 变更记录
 
+## v2.4.0 — 2026-12-29
+
+- **高效精简重构（规则数 `149 → 98`，净减 34%，策略组与 MRS 规则集零膨胀）**：
+  - **规则极简合并**：用 1 条全局非内网 `UDP 443 (QUIC) → REJECT` 替代原来分散在 TikTok / Google / Meta / OpenAI 的 19 条零散 QUIC 规则；精简反重力与 Google 重复子域名、无用 IPv6 及过宽 `/16` 端口兜底规则（保留全部实测命中的反重力后端、OAuth、TURN/STUN UDP 拦截与 3 个 `/24` TURN 专用网段），零新增策略组、零新增 MRS 规则集。
+  - **吸收高星 Mihomo 核心内功（DNS 与测速底层提质，不堆规则）**：新增 `hosts` 预解析 DoH、`dns.cache-algorithm: arc`、`profile` 持久化；`nameserver` 统一加密 DoH 并通过 `nameserver-policy` 仅将 `rule-set:cm-private` 与 `captive.apple.com` 走 `system` 防劫持；`fake-ip-filter` 补齐国内四大运营商本机号码一键登录域名，并清理误拼的 `msftnsci` 及重复项。
+  - **全量测速防误判与节点正则升级**：全部 17 个 `url-test` 组补齐 `expected-status: 204`、`timeout: 5000`、`max-failed-times: 2`（`interval: 300` + `lazy: true`）；扩充全地区 RE2 兼容正则覆盖机场常见城市名/运营商/机场三字码，并排除公告与 `3x+` 高倍率（保留主力 `1.5x`/`2x`）；为 `🚀 代理选择`、`🤖 AI 服务` 增加 `include-all: true` 支持直接下滑锁单节点。
+  - **校验加固**：`scripts/validate.py` 新增 `fallback` 健康检查校验及 `dns.nameserver-policy` 的 `rule-set:` 引用校验。
+
 ## v2.3.8 — 2026-12-28
 
 - **强制反重力 WebRTC TURN 走高速 TCP/TLS 通道，消除机场 UDP 假通导致的 16s 循环卡死**：
